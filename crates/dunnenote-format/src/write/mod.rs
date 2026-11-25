@@ -20,6 +20,7 @@
 //!   blobs it added exist; any failure rolls the whole write back.
 //! - Nothing unknown is deleted, and unused blobs are never collected.
 
+use std::collections::HashSet;
 use std::fs::{File, OpenOptions};
 use std::io::Write as _;
 use std::path::Path;
@@ -417,7 +418,7 @@ impl Notebook {
         let mut w = Writer {
             tx,
             root: &self.root,
-            new_blobs: Vec::new(),
+            new_blobs: HashSet::new(),
         };
         let out = f(&mut w)?;
         w.finish()?;
@@ -429,7 +430,10 @@ impl Notebook {
 pub struct Writer<'a> {
     tx: Transaction<'a>,
     root: &'a Path,
-    new_blobs: Vec<String>,
+    /// Blobs stored or re-checked in this transaction. A blob is checked once per transaction:
+    /// a picture or sentinel used again is not re-read and re-hashed (commit still checks that
+    /// each one's file exists).
+    new_blobs: HashSet<String>,
 }
 
 impl Writer<'_> {
@@ -480,6 +484,10 @@ impl Writer<'_> {
     /// uses it.
     pub fn put_blob(&mut self, bytes: &[u8]) -> Result<String> {
         let hash = sha256_hex(bytes);
+        if self.new_blobs.contains(&hash) {
+            // Stored or checked earlier in this transaction, file and row both.
+            return Ok(hash);
+        }
         let path = blob_path_in(self.root, &hash)?;
         let shard = path.parent().expect("blob paths have a parent");
         std::fs::create_dir_all(shard)?;
@@ -532,7 +540,7 @@ impl Writer<'_> {
             }
             Some(_) => {}
         }
-        self.new_blobs.push(hash.clone());
+        self.new_blobs.insert(hash.clone());
         Ok(hash)
     }
 
@@ -943,6 +951,64 @@ impl Writer<'_> {
             Frame::new(x, y, width, height),
             settings,
         )
+    }
+
+    /// Add a Picture canvas anchored in the text of the Rich Text canvas `host` (schema 19, SPEC
+    /// §8), the way DunneNote's "Picture in text" creates one: on the host's page, with
+    /// `anchoredIn` set to `host` in its settings, and stored at the host's right edge plus 16
+    /// pixels, level with its top. That stored position is ignored while the picture is
+    /// anchored; DunneNote puts it back there if the anchor is removed.
+    ///
+    /// Without `size`, the frame is the image's own size, scaled down to `host`'s width if wider.
+    /// DunneNote fits it to the text column, which is a little narrower than the canvas, so pass
+    /// a size to match that exactly.
+    ///
+    /// This is half of an anchor. In the same write, put [`payload::canvas_anchor`] for the
+    /// returned id into `host`'s document with [`Writer::set_rich_text`], exactly once.
+    /// Otherwise [`crate::verify`] warns, and DunneNote moves the picture back onto the page.
+    pub fn add_anchored_picture(
+        &mut self,
+        host: &str,
+        size: Option<(i64, i64)>,
+        image: &[u8],
+        settings: &Settings,
+    ) -> Result<String> {
+        let page = self.expect_kind(host, &[CanvasKind::RichText])?;
+        let (x, y, width, host_settings): (i64, i64, i64, String) = self.tx.query_row(
+            "SELECT x, y, width, settings FROM canvas_instances WHERE id = ?1",
+            [host],
+            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)),
+        )?;
+        let hidden = matches!(
+            serde_json::from_str::<Value>(&host_settings),
+            Ok(Value::Object(ref m)) if settings_keys::is_true(m, settings_keys::HIDDEN)
+        );
+        if hidden {
+            return Err(Error::Invalid(format!(
+                "rich text canvas {host} is hidden, and a hidden canvas draws no anchored pictures"
+            )));
+        }
+        let size = match size {
+            Some(s) => s,
+            None => {
+                let info = picture_info(image)?;
+                let (w, h) = (i64::from(info.width), i64::from(info.height));
+                let cap = width.max(1);
+                if w <= cap {
+                    (w, h)
+                } else {
+                    let scaled = (h as f64 * cap as f64 / w as f64).round();
+                    (cap, (scaled as i64).max(1))
+                }
+            }
+        };
+        let mut settings = settings.clone();
+        settings.insert(
+            settings_keys::ANCHORED_IN.into(),
+            Value::String(host.to_string()),
+        );
+        let at = ((x + width + 16).max(0), y.max(0));
+        self.add_picture(&page, at, Some(size), image, &settings)
     }
 
     /// Move or resize a canvas. Its layer is unchanged.

@@ -514,6 +514,42 @@ pub fn heading(level: u8, content: Vec<Value>) -> Value {
     }
 }
 
+/// An inline `canvas_anchor` for `canvas`, as DunneNote's "Picture in text" inserts one: inline,
+/// no offsets, and `wrap` (`around` or `top_bottom`; DunneNote's default setting is `around`).
+/// Every attribute is written, as DunneNote's editor writes them, in its order.
+pub fn canvas_anchor(canvas: &str, wrap: &str) -> Value {
+    json!({"type": "canvas_anchor", "attrs": {
+        "canvasId": canvas, "placement": "inline", "offsetX": 0, "offsetY": 0, "wrap": wrap
+    }})
+}
+
+/// The `canvasId` of every `canvas_anchor` in `doc`, in document order. A canvas anchored twice
+/// is listed twice. Anything that is not a well-formed node is skipped, not reported: use
+/// [`check_rich_text`] for that.
+pub fn anchor_ids(doc: &Value) -> Vec<String> {
+    fn walk(v: &Value, out: &mut Vec<String>) {
+        let Some(obj) = v.as_object() else { return };
+        if obj.get("type").and_then(Value::as_str) == Some("canvas_anchor") {
+            if let Some(id) = obj
+                .get("attrs")
+                .and_then(|a| a.get("canvasId"))
+                .and_then(Value::as_str)
+            {
+                out.push(id.to_string());
+            }
+            return;
+        }
+        if let Some(Value::Array(children)) = obj.get("content") {
+            for c in children {
+                walk(c, out);
+            }
+        }
+    }
+    let mut out = Vec::new();
+    walk(doc, &mut out);
+    out
+}
+
 /// A document from blocks; an empty list gives one empty paragraph.
 pub fn doc(blocks: Vec<Value>) -> Value {
     if blocks.is_empty() {

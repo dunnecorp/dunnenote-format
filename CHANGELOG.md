@@ -9,6 +9,9 @@ change the library's API. Changes to the format itself are listed in
 **Specification** (DunneNote Format 0.19 draft: schema 19)
 - The rich text inline node `canvas_anchor`, a canvas anchored to a position in the text
   (SPEC §8). Schema 19 has no other change; see SPEC §14.
+- The reserved canvas key `anchoredIn` (SPEC §7), the other half of an anchor, and what
+  DunneNote does when the two halves disagree (SPEC §8, "Anchored canvases"; writer checklist
+  item 16). This describes DunneNote's existing behaviour; no schema change.
 
 **Library**
 - `SCHEMA_VERSION` is 19 and `FORMAT_VERSION` is `"0.19.0"`, with `schema/v19.sql` and its
@@ -16,6 +19,14 @@ change the library's API. Changes to the format itself are listed in
 - The rich text checker accepts `canvas_anchor` with the rules of SPEC §8 (a required non-empty
   `canvasId`; `placement` `inline` or `float`; numeric offsets with `offsetY` ≥ 0; `wrap`
   `around` or `top_bottom`; marks allowed) and refuses anything else about it.
+- `Writer::add_anchored_picture` adds a picture anchored in a Rich Text canvas the way DunneNote
+  does: `anchoredIn` set, stored at the host's right edge plus 16 pixels, sized to fit the host.
+  `payload::canvas_anchor` builds the matching node, as DunneNote's editor writes it, and
+  `payload::anchor_ids` lists the anchors in a document. `settings_keys::ANCHORED_IN`,
+  `read_anchored_in` and `is_canvas_id` read the key as DunneNote does.
+- `verify` has a new `anchors` check, which warns when the two halves of an anchor disagree.
+- A blob is checked once per write: a picture or sentinel used again in the same transaction is no
+  longer re-read and re-hashed. The first use in each transaction still checks the stored file.
 - The version gate moves with the schema: this version reads and writes schema 19, reads 20
   read-only, and refuses 18 and older until DunneNote has opened the notebook once.
 - The fixtures are re-emitted by DunneNote at schema 19.

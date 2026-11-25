@@ -265,6 +265,7 @@ Triggers a Writer relies on:
   | `placeholder` | `true` | A template's cleared picture or calendar |
   | `templateKeepContent` | `true` | Keeps its content when its page is made a template |
   | `alt` | string | A picture's alternative text |
+  | `anchoredIn` | a canvas id | Schema 19: the Rich Text canvas whose text anchors this canvas (§8) |
 
 ## 8. Payloads: rich text and sketch
 
@@ -315,6 +316,24 @@ Triggers a Writer relies on:
   empty canvas holds `{"type":"doc","content":[{"type":"paragraph"}]}`. At most 8 MiB. The
   editor schema only grows: later versions may add nodes and marks, but never rename or remove
   them.
+- **Anchored canvases** (schema 19). An anchor has two halves, and a Writer MUST write both in
+  the same transaction: one `canvas_anchor` in the host's document, and `anchoredIn` (§7) set to
+  the host's id on the anchored canvas. DunneNote reads `anchoredIn` only when it is 36
+  characters of hex digits and hyphens; any other value means the canvas is on the page. A
+  canvas is drawn in the text only when its `anchoredIn` names a Rich Text canvas on the same
+  page, not itself and not `hidden`, and that text has an anchor naming it. Otherwise:
+  - an `anchoredIn` that names no such host leaves the canvas on the page, drawn at its stored
+    `x`/`y`;
+  - a canvas whose host's text has no anchor naming it is moved back onto the page when
+    DunneNote loads that text in full, and DunneNote writes the change;
+  - an anchor naming a canvas that does not exist, is not anchored in this host, or is not a
+    `picture` is drawn as a placeholder (schema 19 draws only pictures in text), and so is every
+    anchor after the first that names the same canvas.
+
+  While a canvas is anchored its stored `x`/`y` are ignored and kept: DunneNote puts the canvas
+  back there if the anchor is removed. When it creates an anchored picture it stores the host's
+  right edge plus 16 pixels and the host's top (`x + width + 16`, `y`), and fits the picture to
+  the text column. A Writer SHOULD do the same.
 - **Sketch** (`sketch_instances.data`, `schema_version` 1) is
   `{"v":1,"strokes":[{"id","points":[{"x","y","p"}],"color","width","tool":"pen"}]}`, keys in
   that order. `x` and `y` are fractions of the canvas frame, clamped to 0–1 and rounded to 4
@@ -653,6 +672,8 @@ A conforming **Writer**:
     and one appended row (§9).
 15. Folds with fold v1 exactly (§11), and writes the `.archive/` snapshot before marking a node
     archived (§10).
+16. Writes both halves of an anchored canvas in one transaction: exactly one `canvas_anchor` in
+    the host's text and `anchoredIn` on the canvas (§8).
 
 `dunnenote-format` implements this checklist. Its conformance suite includes notebooks it writes
 being opened by DunneNote's own code, health-checked with no findings, and read back field for
@@ -699,6 +720,8 @@ checks in §1 themselves.
 - **0.19 (draft)**, unreleased: schema 19, the schema of DunneNote's anchored-canvases release.
   - **Added** the rich text inline node `canvas_anchor` (§8): a canvas anchored to a position
     in the text.
+  - **Added** the reserved canvas key `anchoredIn` (§7), the other half of an anchor, and the
+    rules DunneNote follows when the two halves disagree (§8, "Anchored canvases").
   - Schema 19 has **no other change**: `schema/v19.sql` differs from `schema/v18.sql` only in
     its version lines. The step exists so that a schema-18 Reader reads a schema-19 notebook as
     *newer* (§3) and a schema-18 Writer refuses to write it.

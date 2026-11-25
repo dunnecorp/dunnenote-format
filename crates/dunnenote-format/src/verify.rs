@@ -407,7 +407,98 @@ pub fn verify(nb: &Notebook, level: VerifyLevel) -> Result<Report> {
         }
     }
 
-    // 9. Search index: a cache; being empty is normal (DunneNote rebuilds it on open).
+    // 9. Anchored canvases (schema 19, SPEC §8): each anchor has two halves that must agree, the
+    //    `canvas_anchor` in the host's text and `anchoredIn` on the canvas. DunneNote recovers
+    //    from every mismatch visibly (a placeholder, or the canvas back on the page), so these
+    //    are warnings.
+    r.checks_run.push("anchors");
+    let hidden = |s: &Value| s.get(crate::settings_keys::HIDDEN) == Some(&Value::Bool(true));
+    let mut anchors_in: HashMap<&str, Vec<String>> = HashMap::new();
+    for (host, data) in rich.iter() {
+        if let Ok(doc) = serde_json::from_str::<Value>(data) {
+            let ids = crate::payload::anchor_ids(&doc);
+            if !ids.is_empty() {
+                anchors_in.insert(host.as_str(), ids);
+            }
+        }
+    }
+    for (id, (_, page, _, settings)) in &placed {
+        let Some(host) = settings
+            .as_object()
+            .and_then(crate::settings_keys::read_anchored_in)
+        else {
+            continue;
+        };
+        let usable = host != *id
+            && matches!(placed.get(&host),
+                Some((kind, host_page, _, s)) if kind == "rich_text" && host_page == page && !hidden(s));
+        if !usable {
+            r.add(
+                Severity::Warning,
+                "anchors",
+                format!(
+                    "canvas {id} is anchored in {host}, which is not a visible rich text canvas \
+                     on its page; DunneNote draws it on the page"
+                ),
+            );
+            continue;
+        }
+        let named = anchors_in
+            .get(host.as_str())
+            .map_or(0, |ids| ids.iter().filter(|a| *a == id).count());
+        if named == 0 {
+            r.add(
+                Severity::Warning,
+                "anchors",
+                format!(
+                    "canvas {id} is anchored in {host}, but no anchor in that text names it; \
+                     DunneNote moves it back onto the page"
+                ),
+            );
+        }
+    }
+    for (host, ids) in &anchors_in {
+        let mut seen: Vec<&str> = Vec::new();
+        for target in ids {
+            if seen.contains(&target.as_str()) {
+                r.add(
+                    Severity::Warning,
+                    "anchors",
+                    format!(
+                        "the text of {host} anchors canvas {target} more than once; DunneNote \
+                         draws a placeholder for every anchor after the first"
+                    ),
+                );
+                continue;
+            }
+            seen.push(target);
+            let problem = match placed.get(target) {
+                None => Some("it does not exist".to_string()),
+                Some((kind, _, _, _)) if kind != "picture" => Some(format!(
+                    "it is a {kind}, and schema 19 draws only pictures in text"
+                )),
+                Some((_, _, _, s)) => {
+                    let named = s
+                        .as_object()
+                        .and_then(crate::settings_keys::read_anchored_in);
+                    (named.as_deref() != Some(*host))
+                        .then(|| "its anchoredIn does not name this canvas".to_string())
+                }
+            };
+            if let Some(problem) = problem {
+                r.add(
+                    Severity::Warning,
+                    "anchors",
+                    format!(
+                        "the text of {host} anchors canvas {target}, but {problem}; DunneNote \
+                         draws a placeholder there"
+                    ),
+                );
+            }
+        }
+    }
+
+    // 10. Search index: a cache; being empty is normal (DunneNote rebuilds it on open).
     r.checks_run.push("search_index");
     let indexed: i64 = conn.query_row("SELECT count(*) FROM search_index", [], |row| row.get(0))?;
     if indexed == 0 && !canvases.is_empty() {

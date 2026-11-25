@@ -20,6 +20,8 @@ pub const PLACEHOLDER: &str = "placeholder";
 /// Only the literal `true` keeps a canvas's content when a page is made into a template.
 pub const TEMPLATE_KEEP_CONTENT: &str = "templateKeepContent";
 pub const BACKGROUND_TRANSPARENT: &str = "backgroundTransparent";
+/// Schema 19: the Rich Text canvas whose text anchors this canvas (SPEC §7, §8).
+pub const ANCHORED_IN: &str = "anchoredIn";
 
 /// Longest form field name or label, in UTF-16 code units (as DunneNote counts).
 pub const FIELD_NAME_MAX: usize = 128;
@@ -217,6 +219,25 @@ pub fn read_caption(settings: &Settings) -> Option<(String, Placement)> {
     let anchor = rec.get("anchor")?.as_str().filter(|a| !a.is_empty())?;
     let placement = Placement::parse(rec.get("placement")?.as_str()?)?;
     Some((anchor.to_string(), placement))
+}
+
+// ---- anchored canvases (schema 19) --------------------------------------------------------------
+
+/// Whether `s` looks like a canvas id the way DunneNote checks one: 36 characters, each a hex
+/// digit or a hyphen.
+pub fn is_canvas_id(s: &str) -> bool {
+    s.len() == 36 && s.bytes().all(|b| b.is_ascii_hexdigit() || b == b'-')
+}
+
+/// The Rich Text canvas a canvas is anchored in, or `None` for a canvas on the page. As in
+/// DunneNote, only a well-formed canvas id counts: any other value reads as absent, so the canvas
+/// stays visible on the page.
+pub fn read_anchored_in(settings: &Settings) -> Option<String> {
+    settings
+        .get(ANCHORED_IN)?
+        .as_str()
+        .filter(|s| is_canvas_id(s))
+        .map(str::to_string)
 }
 
 // ---- page settings ------------------------------------------------------------------------------
