@@ -13,7 +13,7 @@ repository = "https://github.com/aacloudguy/dunnenote-format"
 # Pinned to the exact versions DunneNote itself uses, so bytes written here
 # match bytes written by the app (e.g. serde_json key order, SQLite build).
 [workspace.dependencies]
-rusqlite = { version = "=0.39.0", features = ["bundled", "functions"] }
+rusqlite = { version = "=0.41.1", features = ["bundled", "functions"] }
 serde = { version = "=1.0.228", features = ["derive"] }
 serde_json = { version = "=1.0.150", features = ["preserve_order"] }
 thiserror = { version = "=2.0.18" }
