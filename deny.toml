@@ -4,3 +4,11 @@ confidence-threshold = 0.9
 
 [bans]
 multiple-versions = "warn"
+
+[advisories]
+# Owner decision 2026-11-26 (DunneNote ISS-211): chrono is UNMAINTAINED (no known vulnerability, no
+# drop-in). It stays, and is monitored as if first-party. Only its unmaintained-notice ID is
+# ignored, so any future chrono vulnerability arrives under a new ID and still fails this check.
+ignore = [
+    { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained, via icalendar. https://rustsec.org/advisories/RUSTSEC-2026-0543 — kept by owner decision 2026-11-26, replacement tracked as DunneNote ISS-211; review 2027-02-26." },
+]
