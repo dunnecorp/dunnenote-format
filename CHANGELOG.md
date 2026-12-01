@@ -4,6 +4,19 @@ This project follows [semantic versioning](https://semver.org/). Until 1.0, a mi
 change the library's API. Changes to the format itself are listed in
 [SPEC.md §14](SPEC.md#14-versioning-and-changelog).
 
+## 0.1.2 — 2026-12-01
+
+A security update. **No format change:** this is still DunneNote Format 0.18 (schema 18), and the
+library reads and writes exactly what 0.1.1 did.
+
+**Library**
+- Security: `rusqlite` 0.39.0 → 0.41.1, which moves the bundled SQLite from 3.51.3 to 3.54.1 for
+  RUSTSEC-2026-0459 / CVE-2026-119375. DunneNote made the same change in its 0.9.3 release, and
+  the pin stays in step with the app so the bytes written here keep matching the bytes it writes.
+  Every user of the library should update.
+- The repository moved to `github.com/dunnecorp/dunnenote-format`. The old address redirects;
+  the README and `Cargo.toml` now use the new one.
+
 ## 0.1.1 — 2026-10-04
 
 **Specification** (DunneNote Format 0.18 draft, revision 2: clarifications, no format change)

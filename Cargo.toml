@@ -3,12 +3,12 @@ resolver = "2"
 members = ["crates/dunnenote-format", "crates/dunnenote-cli"]
 
 [workspace.package]
-version = "0.1.1"
+version = "0.1.2"
 edition = "2021"
 rust-version = "1.95"
 license = "MIT"
 authors = ["Dunne, Corp."]
-repository = "https://github.com/aacloudguy/dunnenote-format"
+repository = "https://github.com/dunnecorp/dunnenote-format"
 
 # Pinned to the exact versions DunneNote itself uses, so bytes written here
 # match bytes written by the app (e.g. serde_json key order, SQLite build).
