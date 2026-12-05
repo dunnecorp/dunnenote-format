@@ -6,7 +6,13 @@ change the library's API. Changes to the format itself are listed in
 
 ## 0.2.0 — unreleased
 
-**Specification** (DunneNote Format 0.19 draft: schema 19)
+**Specification** (DunneNote Format 0.20 draft: schema 20)
+- Schema 20 adds the boosted-field search index: the FTS5 table `search_index_boost`, its
+  content view `search_index_boosted` and three triggers (SPEC §12). It is derived, like the
+  other search indexes, and Writers still only empty `search_index`. See SPEC §14.
+- SPEC §12 now describes the search index's pending marker, which DunneNote already writes.
+
+**Specification** (DunneNote Format 0.19 draft: schema 19, never released on its own)
 - The rich text inline node `canvas_anchor`, a canvas anchored to a position in the text
   (SPEC §8). Schema 19 has no other change; see SPEC §14.
 - The reserved canvas key `anchoredIn` (SPEC §7), the other half of an anchor, and what
@@ -14,7 +20,7 @@ change the library's API. Changes to the format itself are listed in
   item 16). This describes DunneNote's existing behaviour; no schema change.
 
 **Library**
-- `SCHEMA_VERSION` is 19 and `FORMAT_VERSION` is `"0.19.0"`, with `schema/v19.sql` and its
+- `SCHEMA_VERSION` is 20 and `FORMAT_VERSION` is `"0.20.0"`, with `schema/v20.sql` and its
   `SCHEMA_SHA256`. This is why the version is 0.2.0: the constants are API.
 - The rich text checker accepts `canvas_anchor` with the rules of SPEC §8 (a required non-empty
   `canvasId`; `placement` `inline` or `float`; numeric offsets with `offsetY` ≥ 0; `wrap`
@@ -27,9 +33,9 @@ change the library's API. Changes to the format itself are listed in
 - `verify` has a new `anchors` check, which warns when the two halves of an anchor disagree.
 - A blob is checked once per write: a picture or sentinel used again in the same transaction is no
   longer re-read and re-hashed. The first use in each transaction still checks the stored file.
-- The version gate moves with the schema: this version reads and writes schema 19, reads 20
-  read-only, and refuses 18 and older until DunneNote has opened the notebook once.
-- The fixtures are re-emitted by DunneNote at schema 19.
+- The version gate moves with the schema: this version reads and writes schema 20, reads 21
+  read-only, and refuses 19 and older until DunneNote has opened the notebook once.
+- The fixtures are re-emitted by DunneNote at schema 20.
 
 ## 0.1.1 — 2026-10-04
 

@@ -45,18 +45,18 @@ mod tests {
 
     #[test]
     fn classifies_all_four_bands() {
-        assert_eq!(Compat::classify(19).unwrap(), Compat::Exact);
+        assert_eq!(Compat::classify(20).unwrap(), Compat::Exact);
         assert_eq!(
-            Compat::classify(20).unwrap(),
-            Compat::NewerReadOnly { found: 20 }
+            Compat::classify(21).unwrap(),
+            Compat::NewerReadOnly { found: 21 }
         );
         assert!(matches!(
-            Compat::classify(21),
-            Err(Error::SchemaTooNew { found: 21, .. })
+            Compat::classify(22),
+            Err(Error::SchemaTooNew { found: 22, .. })
         ));
         assert!(matches!(
-            Compat::classify(18),
-            Err(Error::SchemaTooOld { found: 18, .. })
+            Compat::classify(19),
+            Err(Error::SchemaTooOld { found: 19, .. })
         ));
         assert!(Compat::Exact.writable());
         assert!(!Compat::NewerReadOnly { found: 20 }.writable());

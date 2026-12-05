@@ -1,7 +1,7 @@
-# DunneNote Format 0.19 — draft
+# DunneNote Format 0.20 — draft
 
 > **Draft.** This is a 0.x draft, written from DunneNote's implementation. It is normative for
-> notebooks at schema 19, and it may change in later 0.x versions (§14). It becomes 1.0 when
+> notebooks at schema 20, and it may change in later 0.x versions (§14). It becomes 1.0 when
 > DunneNote reaches 1.0.
 
 The key words MUST, MUST NOT, SHOULD and MAY are to be interpreted as described in RFC 2119.
@@ -29,7 +29,7 @@ The key words MUST, MUST NOT, SHOULD and MAY are to be interpreted as described 
 
 This document describes a DunneNote notebook on disk: a `.dunnenote` folder (§2) holding a SQLite
 database (§3, §4), a content-addressed blob store (§6) and a manifest. It is enough to read
-every notebook DunneNote writes at schema 19 and to change one so that DunneNote opens it with no
+every notebook DunneNote writes at schema 20 and to change one so that DunneNote opens it with no
 loss. It does not describe DunneNote's user interface, sync, backup or encryption.
 
 There are two levels of conformance:
@@ -41,7 +41,7 @@ There are two levels of conformance:
   out, rather than as live content, and MUST NOT treat form carriers (§9) as orphans.
 - **Writer.** A Writer is a Reader that also changes notebooks or creates them. It MUST follow
   every rule in §2–§12, and all of them are gathered in the [Writer checklist](#13-writer-checklist).
-  A new notebook is created with the schema in §4, `PRAGMA user_version = 19`, a single notebook
+  A new notebook is created with the schema in §4, `PRAGMA user_version = 20`, a single notebook
   root node, and the manifest described in §2.
 
 The notebooks in `fixtures/` were produced by DunneNote itself and are part of this
@@ -81,7 +81,7 @@ releases, and Writers MUST NOT change it.
   and a Reader ignores any others:
   - `format`: always `"dunnenote"`;
   - `format_version`: the version the notebook was *created* at, `"0.<schema>.0"`, for example
-    `"0.19.0"`;
+    `"0.20.0"`;
   - `notebook_id`: the notebook's permanent identity, a UUID (§5), unchanged when the folder is
     moved or renamed;
   - `created_at`: Unix seconds;
@@ -95,7 +95,7 @@ releases, and Writers MUST NOT change it.
   per-notebook preferences, such as whether a new page starts with a heading. Readers MAY
   ignore it. Writers MUST NOT change it.
 - **`attachments/<ext>/`** holds files named by DunneNote, lowercased, grouped by extension. At
-  schema 19 the only such files are form answers, `attachments/<ext>/form-answers-<page id>.<ext>`
+  schema 20 the only such files are form answers, `attachments/<ext>/form-answers-<page id>.<ext>`
   (`ext` is `json`, `md` or `csv`). Writers MUST NOT change or delete them.
 - **The lock file.** `.dunnenote.lock` is an empty file. The process that has the notebook open
   for writing holds an exclusive advisory lock on it (`flock` on Unix, `LockFileEx` on Windows).
@@ -116,23 +116,23 @@ releases, and Writers MUST NOT change it.
   an empty `notebook.db-wal` and a `notebook.db-shm` behind. DunneNote creates the same files and
   they are harmless.
 - **The version gate.** `PRAGMA user_version` is the notebook's schema version. This document is
-  schema **19**.
+  schema **20**.
 
   | `user_version` | Reader | Writer |
   | --- | --- | --- |
-  | 19 | reads | writes |
-  | 20 | reads, ignoring columns and tables it does not know | MUST NOT write |
-  | 21 or more | MUST refuse | MUST refuse |
-  | less than 19 | MUST refuse; DunneNote upgrades it when it next opens the notebook | MUST refuse, and MUST NOT upgrade it |
+  | 20 | reads | writes |
+  | 21 | reads, ignoring columns and tables it does not know | MUST NOT write |
+  | 22 or more | MUST refuse | MUST refuse |
+  | less than 20 | MUST refuse; DunneNote upgrades it when it next opens the notebook | MUST refuse, and MUST NOT upgrade it |
 
   A Reader that refuses SHOULD say why: newer notebooks need a newer reader, and older ones need
-  to be opened once in DunneNote. Reading schema 20 is safe because of the compatibility rule
+  to be opened once in DunneNote. Reading schema 21 is safe because of the compatibility rule
   in §14: one schema step only adds things a Reader can ignore.
 - **The manifest gate.** A Reader MUST refuse a notebook whose `format.json` is missing, is not
   valid JSON, or lacks any of its five fields (§2); whose `format` is not `"dunnenote"`; or whose
   `format_version` is not a semantic version (`major.minor.patch`, each a number without leading
   zeros, optionally followed by `-pre-release` and `+build` parts, as semver.org 2.0 defines)
-  with a major version of 0. So `"0.19"`, `"0.19.0.1"` and `"0.x.y"` are refused. A Reader MAY
+  with a major version of 0. So `"0.20"`, `"0.20.0.1"` and `"0.x.y"` are refused. A Reader MAY
   also refuse a `notebook_id` that is not 36 characters (§5). A notebook whose
   `format_version` is older than `user_version` is normal: it was created at that version and
   upgraded since.
@@ -143,11 +143,12 @@ releases, and Writers MUST NOT change it.
 
 ## 4. Schema
 
-`schema/v19.sql` is normative. It is generated from a notebook freshly created by DunneNote, and
-its SHA-256 is `f244a14836d8ed86dbf76cf349e1ed3912caa07363da099fa1e36c06c65ca654`. A Writer
+`schema/v20.sql` is normative. It is generated from a notebook freshly created by DunneNote, and
+its SHA-256 is `b8b932912ce83ed6b7a664077b98a903b1c1acb998acd9759fc79694eb2cfeb3`. A Writer
 creating a notebook MUST apply it unchanged, in one transaction, to an empty database, then set
-`PRAGMA user_version = 19`. Every ordinary table is `STRICT` (the two FTS5 virtual tables of §12
-cannot be), and there are no views. The column checks,
+`PRAGMA user_version = 20`. Every ordinary table is `STRICT` (the three FTS5 virtual tables of §12
+cannot be), and the one view, `search_index_boosted`, exists only as the content of an index
+(§12). The column checks,
 foreign keys (most with `ON DELETE CASCADE`) and triggers in the file are part of the format; the
 sections below give their meaning.
 
@@ -174,14 +175,16 @@ sections below give their meaning.
 - **Blobs** (`blobs`): one row per file in `blobs/`, with its `refcount` (§6). `deleted_at` is set
   by trigger when the count reaches 0, and DunneNote reclaims such blobs later.
 - **Tags and metadata** (`tags`, `tag_aliases`, `item_tags`, `item_meta`), §11.
-- **The search index** (`search_index`, `search_index_fts`, `search_index_trgm`), §12.
+- **The search index** (`search_index`, `search_index_fts`, `search_index_trgm`,
+  `search_index_boost` and its view `search_index_boosted`), §12.
 
 Triggers a Writer relies on:
 - `canvas_instances_after_insert` and `canvas_instances_after_delete` keep `blobs.refcount`
   (§6);
 - `nodes_child_count_*` keep `child_count`;
 - `nodes_parent_kind_check_*` refuse a tree that breaks the rules above;
-- `search_index_after_*` keep the two FTS5 tables in step with `search_index`;
+- `search_index_after_*` keep the word and trigram FTS5 tables in step with `search_index`,
+  and `search_index_boost_after_*` keep `search_index_boost` in step for the boosted fields;
 - the `*_touch_updated_at` triggers set `updated_at` whenever a row changes and the statement
   did not set it.
 
@@ -625,23 +628,31 @@ A picture may have several captions.
   a canvas's text, a table cell or column, a calendar event, a caption, a picture's alt text, a
   tag, a metadata value), identified by `(source_kind, source_id, field)`. `search_index_fts` (words, with
   diacritics folded and prefixes of 2 and 3 characters) and `search_index_trgm` (trigrams) are
-  FTS5 external-content indexes over it, kept in step by triggers. All three are derived from
-  the rest of the database: they are not content. A Reader MUST NOT treat them as content and
+  FTS5 external-content indexes over it, kept in step by triggers. Schema 20 adds a third,
+  `search_index_boost`: the word index's tokenizer over only the rows whose `field` is `title`,
+  `name`, `tag` or `caption` (the fields DunneNote ranks higher), with `field` indexed. Its
+  external content is the view `search_index_boosted`, which selects those rows, and its own
+  three triggers keep it in step. DunneNote reads it to rank results without reading
+  `search_index`. All of these are derived from the rest of the database: they are not content. A Reader MUST NOT treat them as content and
   SHOULD NOT rely on their exact rows, which may change between DunneNote releases.
 - **Rebuilding.** When DunneNote opens a notebook whose `search_index` is empty and which has
   content, it rebuilds the whole index. It does **not** rebuild an index that has rows, even
   rows that are out of date.
 - **Writers** therefore MUST empty the index (`DELETE FROM search_index`, which also empties the
-  FTS5 tables through the triggers) in the same transaction as any change, and MUST NOT write
+  FTS5 tables, the boosted one included, through the triggers) in the same transaction as any change, and MUST NOT write
   index rows themselves. Until DunneNote next opens the notebook, search in DunneNote finds
   nothing in it, and it then finds everything.
 - An empty index in a notebook with content is normal, not damage.
+- **The pending marker.** While DunneNote rebuilds the index, it keeps one row with
+  `source_kind = 'maintenance'` in `search_index` and removes it when the rebuild finishes. A
+  notebook holding that row has a partial index, and DunneNote finishes the rebuild on its next
+  open. It is never text: a Reader ignores it, and a Writer removes it with the rest of the index.
 
 ## 13. Writer checklist
 
 A conforming **Writer**:
 
-1. Writes only notebooks whose `PRAGMA user_version` is exactly 19 and whose manifest major
+1. Writes only notebooks whose `PRAGMA user_version` is exactly 20 and whose manifest major
    version is 0. It opens a notebook one version newer read-only, refuses anything newer, and
    refuses older notebooks with advice to open them once in DunneNote.
 2. Takes an exclusive lock on `.dunnenote.lock` (`flock` / `LockFileEx`, creating the file if
@@ -683,7 +694,7 @@ checks in §1 themselves.
 ## 14. Versioning and changelog
 
 - **Two numbers.** `PRAGMA user_version` is the schema a notebook is at now (§3). The
-  specification is named after it: "DunneNote Format 0.19" describes schema 19. `format.json`'s
+  specification is named after it: "DunneNote Format 0.20" describes schema 20. `format.json`'s
   `format_version` records the version a notebook was created at and is informational, apart
   from its major version (§3).
 - **Draft until 1.0.** While DunneNote is before 1.0, the format is a 0.x draft. A DunneNote
@@ -717,6 +728,17 @@ checks in §1 themselves.
 
 ### Changelog
 
+- **0.20 (draft)**, unreleased: schema 20, the schema of DunneNote's search-speed release.
+  - **Added** the FTS5 table `search_index_boost`, its content view `search_index_boosted` and
+    the triggers `search_index_boost_after_insert`, `_delete` and `_update` (§12). It is a
+    derived index, like the other two.
+  - **Added** to the text: the search index's pending marker (§12), which DunneNote already
+    writes. No schema change.
+  - Nothing else changes. Writers still only empty `search_index`; the triggers empty the new
+    index with it.
+  - Under the version gate (§3), a Reader for schema 20 refuses schema-19 notebooks until
+    DunneNote has opened them once. A schema-19 Reader reads a schema-20 notebook, ignoring the
+    new table and view.
 - **0.19 (draft)**, unreleased: schema 19, the schema of DunneNote's anchored-canvases release.
   - **Added** the rich text inline node `canvas_anchor` (§8): a canvas anchored to a position
     in the text.

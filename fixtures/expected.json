@@ -5,7 +5,7 @@
         {
           "depth": 0,
           "kind": "notebook",
-          "id": "01a13d5e-1738-7173-bbfd-17b55541708b",
+          "id": "01a24388-bde0-7fa3-8667-f1acab01756a",
           "name": "Minimal",
           "is_template": false,
           "is_archived": false,
@@ -14,7 +14,7 @@
         {
           "depth": 1,
           "kind": "group",
-          "id": "01a13d5e-173a-7631-bb9a-daa4469c9723",
+          "id": "01a24388-bde1-74b3-962d-1832bf5b2c9a",
           "name": "Section",
           "is_template": false,
           "is_archived": false,
@@ -23,7 +23,7 @@
         {
           "depth": 2,
           "kind": "page",
-          "id": "01a13d5e-173b-7d02-9529-18576d88ed2a",
+          "id": "01a24388-bde2-7533-be46-ecf2d70f69e3",
           "name": "Empty page",
           "is_template": false,
           "is_archived": false,
@@ -31,7 +31,7 @@
         }
       ],
       "pages": {
-        "01a13d5e-173b-7d02-9529-18576d88ed2a": {
+        "01a24388-bde2-7533-be46-ecf2d70f69e3": {
           "canvases": [],
           "groups": []
         }
@@ -45,7 +45,7 @@
         {
           "depth": 0,
           "kind": "notebook",
-          "id": "01a13d5e-1797-7371-8f14-e6a69e939767",
+          "id": "01a24388-c0d7-77b1-8698-017e3a9ebc2d",
           "name": "Every Kind",
           "is_template": false,
           "is_archived": false,
@@ -54,7 +54,7 @@
         {
           "depth": 1,
           "kind": "group",
-          "id": "01a13d5e-1797-7371-8f14-e6bd394ca9c9",
+          "id": "01a24388-c0d8-7151-9156-d7bc0420bbd1",
           "name": "Research",
           "is_template": false,
           "is_archived": false,
@@ -63,7 +63,7 @@
         {
           "depth": 2,
           "kind": "page",
-          "id": "01a13d5e-1798-7fa1-ba61-7181ec0f7a91",
+          "id": "01a24388-c0d8-7151-9156-d7cc559ce74d",
           "name": "Overview",
           "is_template": false,
           "is_archived": false,
@@ -72,7 +72,7 @@
         {
           "depth": 2,
           "kind": "group",
-          "id": "01a13d5e-1799-73b0-8ee7-def76a0abe2b",
+          "id": "01a24388-c0d8-7151-9156-d7dbe6f292e1",
           "name": "Background",
           "is_template": false,
           "is_archived": false,
@@ -81,7 +81,7 @@
         {
           "depth": 3,
           "kind": "page",
-          "id": "01a13d5e-1799-73b0-8ee7-df082ca73970",
+          "id": "01a24388-c0d9-7fe1-913b-4fd093f6705e",
           "name": "Reading list",
           "is_template": false,
           "is_archived": false,
@@ -90,7 +90,7 @@
         {
           "depth": 1,
           "kind": "group",
-          "id": "01a13d5e-179a-7062-9a8c-7613bca6ba33",
+          "id": "01a24388-c0d9-7fe1-913b-4fe7b5cc68b0",
           "name": "Planning",
           "is_template": false,
           "is_archived": false,
@@ -99,7 +99,7 @@
         {
           "depth": 2,
           "kind": "page",
-          "id": "01a13d5e-179b-70b0-8890-4006db053f66",
+          "id": "01a24388-c0da-7841-962e-4c62b5f7207c",
           "name": "Schedule",
           "is_template": false,
           "is_archived": false,
@@ -107,10 +107,10 @@
         }
       ],
       "pages": {
-        "01a13d5e-1798-7fa1-ba61-7181ec0f7a91": {
+        "01a24388-c0d8-7151-9156-d7cc559ce74d": {
           "canvases": [
             {
-              "id": "01a13d5e-17ac-7341-8c58-6d0e1a9b3253",
+              "id": "01a24388-c298-77c3-9676-75a29f56697d",
               "kind": "database",
               "source_hash": "5c587aa5819695244ec8ab1148e4893d3b2be1b84424c955c8fe716bc70ea47a",
               "x": 620,
@@ -125,7 +125,7 @@
               "lifecycle_note": null,
               "settings": {},
               "content": {
-                "dataset_id": "01a13d5e-17ad-7620-beb0-d4cd00c5d303",
+                "dataset_id": "01a24388-c2b2-7df3-b067-570931f92f2b",
                 "shape": "table",
                 "source_kind": "csv",
                 "row_count": 3,
@@ -157,7 +157,7 @@
                 ],
                 "rows": [
                   {
-                    "id": "01a13d5e-17ad-7620-beb0-d513a2421c1e",
+                    "id": "01a24388-c2b2-7df3-b067-575ee3c8d79a",
                     "seq": 0,
                     "cells": {
                       "c0": "Draft the outline",
@@ -167,7 +167,7 @@
                     }
                   },
                   {
-                    "id": "01a13d5e-17ad-7620-beb0-d528c2fa25c9",
+                    "id": "01a24388-c2b3-75e3-b2fc-b362acda3ff4",
                     "seq": 1,
                     "cells": {
                       "c0": "Collect sources",
@@ -177,7 +177,7 @@
                     }
                   },
                   {
-                    "id": "01a13d5e-17ad-7620-beb0-d53fac385544",
+                    "id": "01a24388-c2b3-75e3-b2fc-b373d6f29ea4",
                     "seq": 2,
                     "cells": {
                       "c0": "Review with the team",
@@ -190,7 +190,7 @@
               }
             },
             {
-              "id": "01a13d5e-17b8-7440-8809-e99c0831ec84",
+              "id": "01a24388-c410-75f3-ab96-000a8f162b25",
               "kind": "rich_text",
               "source_hash": "a08c69405cee37e0daa8cbc60d66009bd8d14e964f6870433981de248ddc1995",
               "x": 40,
@@ -409,7 +409,7 @@
                         {
                           "type": "notebook_link",
                           "attrs": {
-                            "canvasId": "01a13d5e-17ac-7341-8c58-6d0e1a9b3253",
+                            "canvasId": "01a24388-c298-77c3-9676-75a29f56697d",
                             "labelSnapshot": "Tasks",
                             "notebookId": "",
                             "notebookLabelSnapshot": ""
@@ -426,7 +426,7 @@
               }
             },
             {
-              "id": "01a13d5e-17c1-7882-82d0-f9488e5ac06c",
+              "id": "01a24388-c75c-7e72-a7f3-d48fb3f00c69",
               "kind": "sketch",
               "source_hash": "0b7e1105132b4dca5b3b88bdf5a8ba4e61e4c3e7928dbd87138bf2b5595d5883",
               "x": 40,
@@ -490,7 +490,7 @@
               }
             },
             {
-              "id": "01a13d5e-17ca-75a0-85c3-bc4ff8192dfe",
+              "id": "01a24388-c9ae-77a1-80b6-4cd04b660ae8",
               "kind": "picture",
               "source_hash": "e4153f382e250ba2ca62ed705f7b962419e9083bf5a46a6d337e0427748bfe33",
               "x": 380,
@@ -499,7 +499,7 @@
               "height": 160,
               "z_index": 0,
               "z_minor": 3,
-              "group_id": "01a13d5e-17d4-74a1-b453-424ba332ee90",
+              "group_id": "01a24388-cdb2-79c1-a259-032187ef55f8",
               "lifecycle": "active",
               "lifecycle_reason": null,
               "lifecycle_note": null,
@@ -533,7 +533,7 @@
               }
             },
             {
-              "id": "01a13d5e-17d3-72c2-a797-296bdb85b889",
+              "id": "01a24388-cd2e-7f51-b4b9-c7ab71733317",
               "kind": "rich_text",
               "source_hash": "a08c69405cee37e0daa8cbc60d66009bd8d14e964f6870433981de248ddc1995",
               "x": 380,
@@ -542,13 +542,13 @@
               "height": 40,
               "z_index": 0,
               "z_minor": 4,
-              "group_id": "01a13d5e-17d4-74a1-b453-424ba332ee90",
+              "group_id": "01a24388-cdb2-79c1-a259-032187ef55f8",
               "lifecycle": "active",
               "lifecycle_reason": null,
               "lifecycle_note": null,
               "settings": {
                 "caption": {
-                  "anchor": "01a13d5e-17ca-75a0-85c3-bc4ff8192dfe",
+                  "anchor": "01a24388-c9ae-77a1-80b6-4cd04b660ae8",
                   "placement": "bottom"
                 }
               },
@@ -573,7 +573,7 @@
               }
             },
             {
-              "id": "01a13d5e-17db-7b11-8dc1-89c57d0007f6",
+              "id": "01a24388-d012-7930-b244-bc3c0906c657",
               "kind": "spreadsheet",
               "source_hash": "31dab27d06645fa76fda6ff0d5f22a42387c0970bc458275242ee456e8184e24",
               "x": 620,
@@ -588,7 +588,7 @@
               "lifecycle_note": null,
               "settings": {},
               "content": {
-                "dataset_id": "01a13d5e-17dc-7e61-bb73-f4c64ffe5304",
+                "dataset_id": "01a24388-d013-7660-bffb-c4b66e7499a4",
                 "shape": "table",
                 "source_kind": "paste",
                 "row_count": 3,
@@ -614,7 +614,7 @@
                 ],
                 "rows": [
                   {
-                    "id": "01a13d5e-17dc-7e61-bb73-f502566e6cb9",
+                    "id": "01a24388-d013-7660-bffb-c4f7579d87e8",
                     "seq": 0,
                     "cells": {
                       "c0": "R1C1",
@@ -623,7 +623,7 @@
                     }
                   },
                   {
-                    "id": "01a13d5e-17dc-7e61-bb73-f51ef3472e97",
+                    "id": "01a24388-d013-7660-bffb-c500aa17eda9",
                     "seq": 1,
                     "cells": {
                       "c0": "R2C1",
@@ -632,7 +632,7 @@
                     }
                   },
                   {
-                    "id": "01a13d5e-17dc-7e61-bb73-f5238b964e20",
+                    "id": "01a24388-d013-7660-bffb-c51641798bf5",
                     "seq": 2,
                     "cells": {
                       "c0": "R3C1",
@@ -646,23 +646,23 @@
           ],
           "groups": [
             {
-              "id": "01a13d5e-17d4-74a1-b453-424ba332ee90",
+              "id": "01a24388-cdb2-79c1-a259-032187ef55f8",
               "parent_group_id": null
             },
             {
-              "id": "01a13d5e-17d4-74a1-b453-42523a12c27e",
-              "parent_group_id": "01a13d5e-17d4-74a1-b453-424ba332ee90"
+              "id": "01a24388-cdb3-73e2-b7c6-e8d3280cbd55",
+              "parent_group_id": "01a24388-cdb2-79c1-a259-032187ef55f8"
             }
           ]
         },
-        "01a13d5e-1799-73b0-8ee7-df082ca73970": {
+        "01a24388-c0d9-7fe1-913b-4fd093f6705e": {
           "canvases": [],
           "groups": []
         },
-        "01a13d5e-179b-70b0-8890-4006db053f66": {
+        "01a24388-c0da-7841-962e-4c62b5f7207c": {
           "canvases": [
             {
-              "id": "01a13d5e-17ec-7ba1-b9d2-be9798229c8e",
+              "id": "01a24388-d28f-78e0-ac1d-7a72186fec99",
               "kind": "calendar",
               "source_hash": "a598b7358d54ca31f2742f6a9046e0448f7cd380c2a89b4d9fe080935cf42092",
               "x": 40,
@@ -679,7 +679,7 @@
               "content": {
                 "events": [
                   {
-                    "id": "01a13d5e-17ed-7c73-9cda-11d5a411a393",
+                    "id": "01a24388-d28f-78e0-ac1d-7a81ee17bb30",
                     "uid": "golden-standup@example.invalid",
                     "summary": "Weekly stand-up",
                     "location": "Room 4",
@@ -712,7 +712,7 @@
                     "sequence": null
                   },
                   {
-                    "id": "01a13d5e-17ed-7c73-9cda-11f5731fc82a",
+                    "id": "01a24388-d28f-78e0-ac1d-7aa3aa753673",
                     "uid": "golden-offsite@example.invalid",
                     "summary": "Planning offsite",
                     "location": "",
@@ -750,7 +750,7 @@
         {
           "depth": 0,
           "kind": "notebook",
-          "id": "01a13d5e-1848-7473-b17e-0e9c41ece23b",
+          "id": "01a24388-d8ad-7040-a88b-8a923f529282",
           "name": "Forms",
           "is_template": false,
           "is_archived": false,
@@ -759,7 +759,7 @@
         {
           "depth": 1,
           "kind": "group",
-          "id": "01a13d5e-1848-7473-b17e-0ea746466af1",
+          "id": "01a24388-d8ad-7040-a88b-8aab34be17e9",
           "name": "Intake",
           "is_template": false,
           "is_archived": false,
@@ -768,28 +768,28 @@
         {
           "depth": 2,
           "kind": "page",
-          "id": "01a13d5e-1849-7842-bf2f-1fe0cf0d5d0b",
+          "id": "01a24388-d8ae-76b0-83d9-5428839887e0",
           "name": "Sign-up form",
           "is_template": false,
           "is_archived": false,
           "settings": {
             "formTabOrder": [
-              "01a13d5e-1854-7333-a31f-1d12974b1b4a",
-              "01a13d5e-185e-7f30-8387-3379b741372f",
-              "01a13d5e-1867-74a2-8d42-c2a1902fbcc5"
+              "01a24388-da5b-7dc2-9212-37217cac1a18",
+              "01a24388-dc20-7981-bcda-a6a0f4ac2914",
+              "01a24388-ddf0-7ff3-81ca-256badddf2c4"
             ],
             "formDestination": {
               "kind": "canvas",
-              "id": "01a13d5e-186f-79e1-92d5-22e4f4833b87"
+              "id": "01a24388-e10d-7902-9f17-15a9500dd2cd"
             }
           }
         }
       ],
       "pages": {
-        "01a13d5e-1849-7842-bf2f-1fe0cf0d5d0b": {
+        "01a24388-d8ae-76b0-83d9-5428839887e0": {
           "canvases": [
             {
-              "id": "01a13d5e-1854-7333-a31f-1d12974b1b4a",
+              "id": "01a24388-da5b-7dc2-9212-37217cac1a18",
               "kind": "rich_text",
               "source_hash": "a08c69405cee37e0daa8cbc60d66009bd8d14e964f6870433981de248ddc1995",
               "x": 40,
@@ -829,7 +829,7 @@
               }
             },
             {
-              "id": "01a13d5e-185e-7f30-8387-3379b741372f",
+              "id": "01a24388-dc20-7981-bcda-a6a0f4ac2914",
               "kind": "rich_text",
               "source_hash": "a08c69405cee37e0daa8cbc60d66009bd8d14e964f6870433981de248ddc1995",
               "x": 40,
@@ -869,7 +869,7 @@
               }
             },
             {
-              "id": "01a13d5e-1867-74a2-8d42-c2a1902fbcc5",
+              "id": "01a24388-ddf0-7ff3-81ca-256badddf2c4",
               "kind": "sketch",
               "source_hash": "0b7e1105132b4dca5b3b88bdf5a8ba4e61e4c3e7928dbd87138bf2b5595d5883",
               "x": 40,
@@ -919,7 +919,7 @@
               }
             },
             {
-              "id": "01a13d5e-186f-79e1-92d5-22e4f4833b87",
+              "id": "01a24388-e10d-7902-9f17-15a9500dd2cd",
               "kind": "spreadsheet",
               "source_hash": "31dab27d06645fa76fda6ff0d5f22a42387c0970bc458275242ee456e8184e24",
               "x": 420,
@@ -938,7 +938,7 @@
                 }
               },
               "content": {
-                "dataset_id": "01a13d5e-1870-7071-8289-56bda68b826b",
+                "dataset_id": "01a24388-e10d-7902-9f17-15b11e3936b5",
                 "shape": "table",
                 "source_kind": "csv",
                 "row_count": 1,
@@ -970,12 +970,12 @@
                 ],
                 "rows": [
                   {
-                    "id": "01a13d5e-187a-7242-83a8-c850e2a84652",
+                    "id": "01a24388-e2de-78b2-afb8-58236b9af14c",
                     "seq": 0,
                     "cells": {
                       "c0": "Ada Example",
                       "c1": "Research",
-                      "c2": "sketch:01a13d5e-1879-7803-9282-3dfbb11eb376",
+                      "c2": "sketch:01a24388-e2dd-75f2-b154-6fcabde4312b",
                       "c3": "2026-01-05T09:30:00+00:00"
                     }
                   }
@@ -983,7 +983,7 @@
               }
             },
             {
-              "id": "01a13d5e-1879-7803-9282-3dfbb11eb376",
+              "id": "01a24388-e2dd-75f2-b154-6fcabde4312b",
               "kind": "sketch",
               "source_hash": "0b7e1105132b4dca5b3b88bdf5a8ba4e61e4c3e7928dbd87138bf2b5595d5883",
               "x": 40,
@@ -1043,7 +1043,7 @@
         {
           "depth": 0,
           "kind": "notebook",
-          "id": "01a13d5e-18cd-7773-beae-84cab4844050",
+          "id": "01a24388-e557-7473-baa6-0fb8c7a4e519",
           "name": "Templates",
           "is_template": false,
           "is_archived": false,
@@ -1052,7 +1052,7 @@
         {
           "depth": 1,
           "kind": "group",
-          "id": "01a13d5e-18cd-7773-beae-84de2634d6af",
+          "id": "01a24388-e558-7343-b7d1-7e5207b06aaa",
           "name": "Meetings",
           "is_template": false,
           "is_archived": false,
@@ -1061,7 +1061,7 @@
         {
           "depth": 2,
           "kind": "page",
-          "id": "01a13d5e-18ce-7e12-a886-563b60d414ee",
+          "id": "01a24388-e558-7343-b7d1-7e660acf1d60",
           "name": "Meeting notes",
           "is_template": false,
           "is_archived": false,
@@ -1070,7 +1070,7 @@
         {
           "depth": 2,
           "kind": "page",
-          "id": "01a13d5e-18f2-71c2-be7c-5049fdbb03b7",
+          "id": "01a24388-eb97-7472-8dd5-d94b3911c95b",
           "name": "Meeting notes (template)",
           "is_template": true,
           "is_archived": false,
@@ -1079,7 +1079,7 @@
         {
           "depth": 2,
           "kind": "page",
-          "id": "01a13d5e-18f3-7aa3-9ba7-169b91e1d0e8",
+          "id": "01a24388-eb98-7272-8220-d3e27e938621",
           "name": "Meeting notes",
           "is_template": false,
           "is_archived": false,
@@ -1087,10 +1087,10 @@
         }
       ],
       "pages": {
-        "01a13d5e-18ce-7e12-a886-563b60d414ee": {
+        "01a24388-e558-7343-b7d1-7e660acf1d60": {
           "canvases": [
             {
-              "id": "01a13d5e-18d8-7473-8529-277d64565297",
+              "id": "01a24388-e6cc-7420-8a41-6e0013891665",
               "kind": "rich_text",
               "source_hash": "a08c69405cee37e0daa8cbc60d66009bd8d14e964f6870433981de248ddc1995",
               "x": 40,
@@ -1140,7 +1140,7 @@
               }
             },
             {
-              "id": "01a13d5e-18e1-7c81-b8c1-075c69ca887e",
+              "id": "01a24388-e864-7970-a8de-458bef6e1fd2",
               "kind": "rich_text",
               "source_hash": "a08c69405cee37e0daa8cbc60d66009bd8d14e964f6870433981de248ddc1995",
               "x": 40,
@@ -1175,7 +1175,7 @@
               }
             },
             {
-              "id": "01a13d5e-18ea-7e81-b58c-3e97091b9ec4",
+              "id": "01a24388-e9dd-75e3-8ba7-94c403c7f227",
               "kind": "picture",
               "source_hash": "e4153f382e250ba2ca62ed705f7b962419e9083bf5a46a6d337e0427748bfe33",
               "x": 560,
@@ -1198,10 +1198,10 @@
           ],
           "groups": []
         },
-        "01a13d5e-18f2-71c2-be7c-5049fdbb03b7": {
+        "01a24388-eb97-7472-8dd5-d94b3911c95b": {
           "canvases": [
             {
-              "id": "01a13d5e-18f2-71c2-be7c-505fc07bb62c",
+              "id": "01a24388-eb97-7472-8dd5-d953391483ae",
               "kind": "rich_text",
               "source_hash": "a08c69405cee37e0daa8cbc60d66009bd8d14e964f6870433981de248ddc1995",
               "x": 40,
@@ -1251,7 +1251,7 @@
               }
             },
             {
-              "id": "01a13d5e-18f2-71c2-be7c-5068e06ceef0",
+              "id": "01a24388-eb98-7272-8220-d3c207707988",
               "kind": "rich_text",
               "source_hash": "a08c69405cee37e0daa8cbc60d66009bd8d14e964f6870433981de248ddc1995",
               "x": 40,
@@ -1277,7 +1277,7 @@
               }
             },
             {
-              "id": "01a13d5e-18f2-71c2-be7c-50702ed614aa",
+              "id": "01a24388-eb98-7272-8220-d3ddaa17bc7d",
               "kind": "picture",
               "source_hash": "f999f31fe5e877e891b7f85f4d26559818b8f3f01604900ed6073b9e284eaac4",
               "x": 560,
@@ -1300,10 +1300,10 @@
           ],
           "groups": []
         },
-        "01a13d5e-18f3-7aa3-9ba7-169b91e1d0e8": {
+        "01a24388-eb98-7272-8220-d3e27e938621": {
           "canvases": [
             {
-              "id": "01a13d5e-18f3-7aa3-9ba7-16ad03aaa416",
+              "id": "01a24388-eb98-7272-8220-d3f65b87f6dc",
               "kind": "rich_text",
               "source_hash": "a08c69405cee37e0daa8cbc60d66009bd8d14e964f6870433981de248ddc1995",
               "x": 40,
@@ -1353,7 +1353,7 @@
               }
             },
             {
-              "id": "01a13d5e-18f3-7aa3-9ba7-16b70d9364d6",
+              "id": "01a24388-eb99-7ea0-bd7d-55c9afd85f46",
               "kind": "rich_text",
               "source_hash": "a08c69405cee37e0daa8cbc60d66009bd8d14e964f6870433981de248ddc1995",
               "x": 40,
@@ -1379,7 +1379,7 @@
               }
             },
             {
-              "id": "01a13d5e-18f3-7aa3-9ba7-16c324362047",
+              "id": "01a24388-eb99-7ea0-bd7d-55dae6e49b41",
               "kind": "picture",
               "source_hash": "f999f31fe5e877e891b7f85f4d26559818b8f3f01604900ed6073b9e284eaac4",
               "x": 560,
@@ -1412,7 +1412,7 @@
         {
           "depth": 0,
           "kind": "notebook",
-          "id": "01a13d5e-1947-7781-8fae-98a0c7345585",
+          "id": "01a24388-ee82-72b0-9515-24fa79c33861",
           "name": "Archive",
           "is_template": false,
           "is_archived": false,
@@ -1421,7 +1421,7 @@
         {
           "depth": 1,
           "kind": "group",
-          "id": "01a13d5e-1947-7781-8fae-98b1b286f0d9",
+          "id": "01a24388-ee83-7493-a5c6-bb409f556ddc",
           "name": "Drafts",
           "is_template": false,
           "is_archived": false,
@@ -1430,7 +1430,7 @@
         {
           "depth": 2,
           "kind": "page",
-          "id": "01a13d5e-1948-7c12-82e2-e2bf48822c8d",
+          "id": "01a24388-ee83-7493-a5c6-bb54567e89f5",
           "name": "First draft",
           "is_template": false,
           "is_archived": true,
@@ -1439,7 +1439,7 @@
         {
           "depth": 2,
           "kind": "page",
-          "id": "01a13d5e-1956-72a3-ba5c-d9d1817a72f3",
+          "id": "01a24388-f017-7d63-8584-6db0becf7582",
           "name": "Second draft",
           "is_template": false,
           "is_archived": false,
@@ -1447,10 +1447,10 @@
         }
       ],
       "pages": {
-        "01a13d5e-1948-7c12-82e2-e2bf48822c8d": {
+        "01a24388-ee83-7493-a5c6-bb54567e89f5": {
           "canvases": [
             {
-              "id": "01a13d5e-1955-7280-9cea-594b5193fb35",
+              "id": "01a24388-f015-7ae3-a9c0-1ee7be6e9686",
               "kind": "rich_text",
               "source_hash": "a08c69405cee37e0daa8cbc60d66009bd8d14e964f6870433981de248ddc1995",
               "x": 40,
@@ -1487,10 +1487,10 @@
           ],
           "groups": []
         },
-        "01a13d5e-1956-72a3-ba5c-d9d1817a72f3": {
+        "01a24388-f017-7d63-8584-6db0becf7582": {
           "canvases": [
             {
-              "id": "01a13d5e-195f-78e3-a1e8-e360ba091956",
+              "id": "01a24388-f1cf-7b81-996e-ffa6440e1b2e",
               "kind": "rich_text",
               "source_hash": "a08c69405cee37e0daa8cbc60d66009bd8d14e964f6870433981de248ddc1995",
               "x": 40,
@@ -1525,7 +1525,7 @@
               }
             },
             {
-              "id": "01a13d5e-1968-77a0-a002-5a748e82ee33",
+              "id": "01a24388-f369-7802-a0eb-b71f9c63e01a",
               "kind": "rich_text",
               "source_hash": "a08c69405cee37e0daa8cbc60d66009bd8d14e964f6870433981de248ddc1995",
               "x": 40,
@@ -1572,7 +1572,7 @@
         {
           "depth": 0,
           "kind": "notebook",
-          "id": "01a13d5e-19c2-7223-98fe-a93940559344",
+          "id": "01a24388-f768-7c81-bc3f-9ec3e90c4c59",
           "name": "Tags",
           "is_template": false,
           "is_archived": false,
@@ -1581,7 +1581,7 @@
         {
           "depth": 1,
           "kind": "group",
-          "id": "01a13d5e-19c3-7783-bfa4-b52b3c27ff8a",
+          "id": "01a24388-f769-7902-9759-477730970082",
           "name": "Field notes",
           "is_template": false,
           "is_archived": false,
@@ -1590,7 +1590,7 @@
         {
           "depth": 2,
           "kind": "page",
-          "id": "01a13d5e-19c3-7783-bfa4-b53fff1b29b1",
+          "id": "01a24388-f76a-7760-96e1-e07a4d20bd05",
           "name": "Site visit",
           "is_template": false,
           "is_archived": false,
@@ -1598,10 +1598,10 @@
         }
       ],
       "pages": {
-        "01a13d5e-19c3-7783-bfa4-b53fff1b29b1": {
+        "01a24388-f76a-7760-96e1-e07a4d20bd05": {
           "canvases": [
             {
-              "id": "01a13d5e-19cd-7e10-8b79-1a38d8bb30b3",
+              "id": "01a24388-f8f0-7b10-ae7c-41464d539308",
               "kind": "rich_text",
               "source_hash": "a08c69405cee37e0daa8cbc60d66009bd8d14e964f6870433981de248ddc1995",
               "x": 40,
@@ -1636,7 +1636,7 @@
               }
             },
             {
-              "id": "01a13d5e-19d9-7762-8608-9f9105afea6e",
+              "id": "01a24388-faf8-7042-a07b-58c52358ecd6",
               "kind": "picture",
               "source_hash": "e4153f382e250ba2ca62ed705f7b962419e9083bf5a46a6d337e0427748bfe33",
               "x": 480,
@@ -1655,7 +1655,7 @@
               }
             },
             {
-              "id": "01a13d5e-19e1-72a2-9aa0-ccddd4dbb11e",
+              "id": "01a24388-fc4e-7fa2-9962-bf6f8a9828d2",
               "kind": "database",
               "source_hash": "5c587aa5819695244ec8ab1148e4893d3b2be1b84424c955c8fe716bc70ea47a",
               "x": 40,
@@ -1670,7 +1670,7 @@
               "lifecycle_note": null,
               "settings": {},
               "content": {
-                "dataset_id": "01a13d5e-19e2-7ac2-be20-48dc0486fcf9",
+                "dataset_id": "01a24388-fc4f-7b61-826a-c070764b3a20",
                 "shape": "table",
                 "source_kind": "csv",
                 "row_count": 3,
@@ -1702,7 +1702,7 @@
                 ],
                 "rows": [
                   {
-                    "id": "01a13d5e-19e2-7ac2-be20-492ab51359e2",
+                    "id": "01a24388-fc4f-7b61-826a-c0c10fc4e9a6",
                     "seq": 0,
                     "cells": {
                       "c0": "Draft the outline",
@@ -1712,7 +1712,7 @@
                     }
                   },
                   {
-                    "id": "01a13d5e-19e2-7ac2-be20-493f34511cea",
+                    "id": "01a24388-fc4f-7b61-826a-c0d284bcc2b9",
                     "seq": 1,
                     "cells": {
                       "c0": "Collect sources",
@@ -1722,7 +1722,7 @@
                     }
                   },
                   {
-                    "id": "01a13d5e-19e2-7ac2-be20-494b18b4a965",
+                    "id": "01a24388-fc4f-7b61-826a-c0eb17bf4d4b",
                     "seq": 2,
                     "cells": {
                       "c0": "Review with the team",
@@ -1740,7 +1740,7 @@
       },
       "tags": [
         {
-          "id": "01a13d5e-19e4-7191-b5c4-a101b427eec8",
+          "id": "01a24388-fc52-70e3-b190-22e308810982",
           "name": "Café",
           "name_folded": "cafe",
           "aliases": [
@@ -1748,7 +1748,7 @@
           ]
         },
         {
-          "id": "01a13d5e-19e4-7191-b5c4-a0e61bcaf06a",
+          "id": "01a24388-fc51-72e3-b059-00e313b397eb",
           "name": "Project Alpha",
           "name_folded": "project alpha",
           "aliases": [
@@ -1756,7 +1756,7 @@
           ]
         },
         {
-          "id": "01a13d5e-19e4-7191-b5c4-a127812c8204",
+          "id": "01a24388-fc52-70e3-b190-230836ba0787",
           "name": "Urgent",
           "name_folded": "urgent",
           "aliases": []
@@ -1765,35 +1765,35 @@
       "item_tags": [
         {
           "source_kind": "node",
-          "source_id": "01a13d5e-19c3-7783-bfa4-b53fff1b29b1",
+          "source_id": "01a24388-f76a-7760-96e1-e07a4d20bd05",
           "tags": [
             "Project Alpha"
           ]
         },
         {
           "source_kind": "instance",
-          "source_id": "01a13d5e-19cd-7e10-8b79-1a38d8bb30b3",
+          "source_id": "01a24388-f8f0-7b10-ae7c-41464d539308",
           "tags": [
             "Café"
           ]
         },
         {
           "source_kind": "instance",
-          "source_id": "01a13d5e-19d9-7762-8608-9f9105afea6e",
+          "source_id": "01a24388-faf8-7042-a07b-58c52358ecd6",
           "tags": [
             "Project Alpha"
           ]
         },
         {
           "source_kind": "dataset",
-          "source_id": "01a13d5e-19e2-7ac2-be20-48dc0486fcf9",
+          "source_id": "01a24388-fc4f-7b61-826a-c070764b3a20",
           "tags": [
             "Urgent"
           ]
         },
         {
           "source_kind": "dataset_row",
-          "source_id": "01a13d5e-19e2-7ac2-be20-492ab51359e2",
+          "source_id": "01a24388-fc4f-7b61-826a-c0c10fc4e9a6",
           "tags": [
             "Urgent"
           ]
@@ -1802,7 +1802,7 @@
       "meta": [
         {
           "source_kind": "node",
-          "source_id": "01a13d5e-19c3-7783-bfa4-b53fff1b29b1",
+          "source_id": "01a24388-f76a-7760-96e1-e07a4d20bd05",
           "key": "vendor",
           "value_text": "Example Surveys",
           "value_num": null,
@@ -1811,7 +1811,7 @@
         },
         {
           "source_kind": "instance",
-          "source_id": "01a13d5e-19d9-7762-8608-9f9105afea6e",
+          "source_id": "01a24388-faf8-7042-a07b-58c52358ecd6",
           "key": "capture_time",
           "value_text": "2026-01-05T08:00:00Z",
           "value_num": 1767600000.0,
@@ -1820,7 +1820,7 @@
         },
         {
           "source_kind": "instance",
-          "source_id": "01a13d5e-19d9-7762-8608-9f9105afea6e",
+          "source_id": "01a24388-faf8-7042-a07b-58c52358ecd6",
           "key": "geo",
           "value_text": null,
           "value_num": 51.5007,
@@ -1829,7 +1829,7 @@
         },
         {
           "source_kind": "instance",
-          "source_id": "01a13d5e-19d9-7762-8608-9f9105afea6e",
+          "source_id": "01a24388-faf8-7042-a07b-58c52358ecd6",
           "key": "place",
           "value_text": "Westminster",
           "value_num": null,
