@@ -647,6 +647,14 @@ A picture may have several captions.
   `source_kind = 'maintenance'` in `search_index` and removes it when the rebuild finishes. A
   notebook holding that row has a partial index, and DunneNote finishes the rebuild on its next
   open. It is never text: a Reader ignores it, and a Writer removes it with the rest of the index.
+- **Queued markers.** DunneNote indexes a large change (an imported table, a copied section, a
+  long text) after the command that made it returns. Until that is done, it keeps one row for
+  each waiting job in `search_index`, with `source_kind = 'index_queue'`, `field = 'pending'`,
+  empty text, and a `source_id` that names what is waiting: `instance:`, `page:` or `subtree:`
+  followed by the id of the canvas, the page or the top node. The index may lack that content or
+  be out of date for it. DunneNote runs the waiting jobs again on its next open. Like the
+  pending marker, these rows are never text: a Reader ignores them, and a Writer removes them
+  with the rest of the index.
 
 ## 13. Writer checklist
 
@@ -734,6 +742,8 @@ checks in §1 themselves.
     derived index, like the other two.
   - **Added** to the text: the search index's pending marker (§12), which DunneNote already
     writes. No schema change.
+  - **Added** to the text: the queued markers of the search index (§12), which DunneNote writes
+    while a large change waits to be indexed. No schema change.
   - Nothing else changes. Writers still only empty `search_index`; the triggers empty the new
     index with it.
   - Under the version gate (§3), a Reader for schema 20 refuses schema-19 notebooks until
